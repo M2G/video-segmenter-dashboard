@@ -2,7 +2,7 @@ import { type ChangeEvent, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./tailwind.css";
 import "./css/app.scss";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -111,6 +111,17 @@ const App = () => {
                 <Button onClick={onUpload} disabled={!file || uploading}>
                   {uploading ? "Envoi..." : "Envoyer"}
                 </Button>
+                {job && status === "DONE" && (
+                  <a
+                    className={buttonVariants({
+                      variant: "outline",
+                      className: "ml-2",
+                    })}
+                    href={`/api/jobs/${job.job_id}/download`}
+                  >
+                    Telecharger
+                  </a>
+                )}
               </CardFooter>
             </Card>
           </div>
