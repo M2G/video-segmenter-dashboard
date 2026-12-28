@@ -7,11 +7,14 @@ body {
   margin: 0;
 }
 
-// Centre le bloc au milieu de la page
+// Centre le bloc au milieu de la page, fond shadcn (au lieu du gris de .o-zone)
 .c-upload {
   display: flex;
   align-items: center;
   min-height: 100vh;
+  padding: 4rem 1.5rem;
+
+  background-color: var(--muted);
 }
 
 .c-upload__grid {
@@ -21,17 +24,4 @@ body {
 // Centre la colonne dans la ligne de la grille
 .c-upload__row {
   justify-content: center;
-}
-
-.c-upload__box {
-  padding: 2rem;
-
-  text-align: center;
-
-  border: 2px dashed $_color-grey;
-  background-color: $_color-white;
-}
-
-.c-upload__info {
-  margin-top: 1rem;
 }
